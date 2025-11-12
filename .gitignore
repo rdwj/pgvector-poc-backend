@@ -1,8 +1,5 @@
-# Secrets - never commit actual credentials
-openshift/secrets.yaml
-
-# Environment-specific overrides
-openshift/secrets-*.yaml
+# Claude Code directory (may contain test data)
+.claude/
 
 # Environment variables and secrets
 .env

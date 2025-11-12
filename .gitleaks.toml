@@ -3,6 +3,12 @@
 
   # Ignore based on file paths
   paths = [
+    # Claude Code directory (testing and development)
+    '''\.claude\/''',
+
+    # Sealed secrets (dev/test values for OpenShift)
+    '''sealed-secrets\/''',
+
     # Example files
     '''\/example.*\.(pem|key|yaml|yml|json)$''',
     '''\/examples\/''',
@@ -25,7 +31,6 @@
     # Command documentation (may contain security examples)
     '''commands\/.*\.md$''',
     '''agents\/.*\.md$''',
-    '''.claude\/commands\/.*\.md$''',
   ]
 
   # Ignore based on line content
