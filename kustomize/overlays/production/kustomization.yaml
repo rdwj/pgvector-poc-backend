@@ -1,0 +1,52 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: servicenow-ai-poc
+bases:
+- ../../base
+patches:
+- target:
+    kind: StatefulSet
+    name: postgres-pgvector
+  patch: |-
+    apiVersion: apps/v1
+    kind: StatefulSet
+    metadata:
+      name: postgres-pgvector
+    spec:
+      volumeClaimTemplates:
+      - metadata:
+          name: postgres-storage
+        spec:
+          storageClassName: ocs-storagecluster-ceph-rbd
+- target:
+    kind: StatefulSet
+    name: redis
+  patch: |-
+    apiVersion: apps/v1
+    kind: StatefulSet
+    metadata:
+      name: redis
+    spec:
+      volumeClaimTemplates:
+      - metadata:
+          name: redis-data
+        spec:
+          storageClassName: ocs-storagecluster-ceph-rbd
+- target:
+    kind: StatefulSet
+    name: neo4j
+  patch: |-
+    apiVersion: apps/v1
+    kind: StatefulSet
+    metadata:
+      name: neo4j
+    spec:
+      volumeClaimTemplates:
+      - metadata:
+          name: neo4j-data
+        spec:
+          storageClassName: ocs-storagecluster-ceph-rbd
+      - metadata:
+          name: neo4j-logs
+        spec:
+          storageClassName: ocs-storagecluster-ceph-rbd

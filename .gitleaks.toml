@@ -1,0 +1,83 @@
+[allowlist]
+  description = "Project-specific allowlist for false positives"
+
+  # Ignore based on file paths
+  paths = [
+    # Example files
+    '''\/example.*\.(pem|key|yaml|yml|json)$''',
+    '''\/examples\/''',
+    '''\.example$''',
+    '''\.sample$''',
+    '''\.template$''',
+    '''\.tmpl$''',
+
+    # Test fixtures
+    '''\/tests?\/fixtures\/''',
+    '''\/test\/.*\.(key|pem|yaml|yml)$''',
+    '''_test\.(py|js|ts)$''',
+    '''\.(test|spec)\.(py|js|ts)$''',
+
+    # Documentation
+    '''README\.md$''',
+    '''docs\/.*\.md$''',
+    '''CUSTOMIZATION_GUIDE\.md$''',
+
+    # Command documentation (may contain security examples)
+    '''commands\/.*\.md$''',
+    '''agents\/.*\.md$''',
+    '''.claude\/commands\/.*\.md$''',
+  ]
+
+  # Ignore based on line content
+  regexes = [
+    # Test/example passwords
+    '''password\s*[=:]\s*['"]?test''',
+    '''password\s*[=:]\s*['"]?Pass123''',
+    '''password\s*[=:]\s*['"]?example''',
+    '''password\s*[=:]\s*['"]?changeme''',
+    '''password\s*[=:]\s*['"]?password''',
+
+    # Documentation placeholders
+    '''# Your (private key|certificate|secret|token|password) here''',
+    '''<your-.*-here>''',
+    '''REPLACE_WITH_YOUR''',
+    '''YOUR_.*_HERE''',
+    '''REDACTED''',
+    '''xxx+''',
+
+    # Template placeholders
+    '''\{\{.*\}\}''',
+    '''\$\{.*\}''',
+    '''%.*%''',
+
+    # Common test values
+    '''api[_-]?key\s*[=:]\s*['"]?test''',
+    '''token\s*[=:]\s*['"]?test''',
+    '''secret\s*[=:]\s*['"]?test''',
+
+    # Base64 encoded "test" or similar
+    '''dGVzdA==''',
+
+    # Example AWS keys (obvious fakes)
+    '''AKIA[0-9A-Z]{16}.*example''',
+    '''AKIA[0-9A-Z]{16}.*test''',
+  ]
+
+  # Ignore specific commits (if needed)
+  commits = []
+
+  # Stop words - ignore findings that contain these strings
+  stopwords = [
+    '''example''',
+    '''sample''',
+    '''template''',
+    '''placeholder''',
+    '''fake''',
+    '''mock''',
+    '''dummy''',
+  ]
+
+# Additional configuration
+[extend]
+  # You can extend default rules or add custom ones here
+  useDefault = true

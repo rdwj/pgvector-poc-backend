@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: servicenow-ai-poc
+resources:
+- ../../openshift/namespace.yaml
+- ../../openshift/postgres-pgvector.yaml
+- ../../openshift/redis.yaml
+- ../../openshift/neo4j.yaml
+
+# Include SealedSecrets (point to env-specific generated files via overlays instead if desired)
+# For dev overlay we can keep defaults here; overlays can override
+# Uncomment and adjust in overlays to use environment-specific sealed secrets
+# resources:
+# - sealedsecrets.kustomization.yaml
